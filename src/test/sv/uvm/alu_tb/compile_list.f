@@ -1,5 +1,5 @@
 // paths are given with respect to build folder
-../generated-src/PipelinedRV32I.v
+../generated-src/ALU.v
 ../src/test/sv/uvm/alu_tb/alu_tb_config_pkg.sv
 
 ../src/test/sv/uvm/alu_tb/alu_if.sv

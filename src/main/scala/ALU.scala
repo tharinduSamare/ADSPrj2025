@@ -6,18 +6,17 @@ import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFile
 
 import ALUOpT._
-import aluOpAMux._
-import aluOpBMux._
+import Config._
 
 class ALU extends Module {
     val io = IO(new Bundle {
         val ALUOp = Input(ALUOpT())
-        val operandA = Input(UInt(32.W))
-        val operandB = Input(UInt(32.W))
-        val aluResult = Output(UInt(32.W))
+        val operandA = Input(UInt(DATA_WIDTH.W))
+        val operandB = Input(UInt(DATA_WIDTH.W))
+        val aluResult = Output(UInt(DATA_WIDTH.W))
     })
 
-    when(io.ALUOp === isADD)       {io.aluResult := io.operandA + io.operandB}
+    when     (io.ALUOp === isADD)  {io.aluResult := io.operandA + io.operandB}
     .elsewhen(io.ALUOp === isSUB)  {io.aluResult := io.operandA - io.operandB}
     .elsewhen(io.ALUOp === isOR)   {io.aluResult := io.operandA | io.operandB}
     .elsewhen(io.ALUOp === isSLL)  {io.aluResult := io.operandA << io.operandB(4, 0)}
