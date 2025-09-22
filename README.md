@@ -3,6 +3,8 @@
 - This task adds a UVM testbench to verify the previously designed RISCV32UI simplified processor.
 - The UVM testbench capable of running [riscv-software-src/riscv-tests](https://github.com/riscv-software-src/riscv-tests)
 
+![Processor UVM testbench](images/rv32core_uvm_tb.png)
+
 # The RV32UI core:
 - This is a 5-stage pipelined riscv32ui processor using chisel HDL.
 - This supports a sub-set of RV32UI instructions. ([Tiny RISC-V ISA](https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-tinyrv-isa.txt) + few more)
@@ -38,4 +40,3 @@
 cd src/test/sv/uvm/
 source ./build.tcl
 ```
-![Processor UVM testbench](images/rv32core_uvm_tb.png)
