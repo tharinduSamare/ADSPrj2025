@@ -168,6 +168,6 @@ class WB extends Module {
     io.regFileReq.wr_en := io.wrEn
     //  io.regFileReq.wr_en := io.aluResult =/= "h_FFFF_FFFF".U  // could depend on the current ALUOpT, if ISA is extendet beyond R-type and I-type instructions
 
-    io.check_res := io.aluResult
+    io.check_res := io.regFileReq.data
 
 }
