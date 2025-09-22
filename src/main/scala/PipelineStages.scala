@@ -5,9 +5,6 @@ import chisel3.experimental.ChiselEnum
 import chisel3.util._
 
 import ALUOpT._
-import aluOpAMux._
-import aluOpBMux._
-
 
 // -----------------------------------------
 // Fetch Stage
@@ -16,21 +13,14 @@ import aluOpBMux._
 class IF extends Module {
     val io = IO(new Bundle {
         val instr = Output(UInt(32.W))
-        val pc = Output(UInt(32.W))
-        val PC_JB = Input(UInt(32.W))
-        val PCSrc = Input(UInt(1.W))
-        val PCWrite = Input(UInt(1.W))
         val PCMem = Output(UInt(32.W)) // PC to memory
         val instrMem = Input(UInt(32.W)) // instruction from memory
     })
 
     // Update PC
     val PC = RegInit(0.U(32.W))
-    when(io.PCWrite === 1.U){
-        PC := Mux((io.PCSrc === 0.U), (PC+4.U), io.PC_JB)
-    }
+    PC := PC+4.U
     
-    io.pc := PC
     io.PCMem := PC
     io.instr := io.instrMem
 
@@ -88,20 +78,14 @@ class ID extends Module {
 class EX extends Module {
     val io = IO(new Bundle {
         val ALUOp     = Input(ALUOpT())
-        val ALUSrcA   = Input(aluOpAPCMux())
         val ALUSrcB   = Input(aluOpBImmMux())
         val operandA  = Input(UInt(32.W))
         val operandB  = Input(UInt(32.W))
         val imme      = Input(UInt(32.W))
-        val PC        = Input(UInt(32.W))
-        val instr     = Input(UInt(32.W))
         val aluResult = Output(UInt(32.W))
-        val PCSrc     = Output(UInt(1.W))
-        val PC_JB     = Output(UInt(32.W))
-        val flush     = Output(UInt(1.W))
     })
 
-    val aluOpA = Mux((io.ALUSrcA === aluOpAPCMux.PC), io.PC, io.operandA)
+    val aluOpA = io.operandA
     val aluOpB = Mux((io.ALUSrcB === aluOpBImmMux.imme), io.imme, Mux((io.ALUSrcB === aluOpBImmMux.forwardMuxB), io.operandB, 4.U))
     val ALUOp      = io.ALUOp
 
@@ -110,16 +94,6 @@ class EX extends Module {
     alu.io.operandA := aluOpA
     alu.io.operandB := aluOpB
     io.aluResult := alu.io.aluResult
-
-    val BranchCheck_inst = Module (new BranchCheck)
-    BranchCheck_inst.io.instr       := io.instr
-    BranchCheck_inst.io.PC          := io.PC
-    BranchCheck_inst.io.imme        := io.imme
-    BranchCheck_inst.io.operandA    := io.operandA
-    BranchCheck_inst.io.operandB    := io.operandB
-    io.PCSrc := BranchCheck_inst.io.PCSrc
-    io.PC_JB := BranchCheck_inst.io.PC_JB
-    io.flush := BranchCheck_inst.io.flush
 }
 
 // -----------------------------------------
@@ -168,6 +142,6 @@ class WB extends Module {
     io.regFileReq.wr_en := io.wrEn
     //  io.regFileReq.wr_en := io.aluResult =/= "h_FFFF_FFFF".U  // could depend on the current ALUOpT, if ISA is extendet beyond R-type and I-type instructions
 
-    io.check_res := io.aluResult
+    io.check_res := io.regFileReq.data
 
 }

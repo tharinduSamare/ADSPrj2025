@@ -6,8 +6,6 @@ import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFile
 
 import ALUOpT._
-import aluOpAMux._
-import aluOpBMux._
 
 class ALU extends Module {
     val io = IO(new Bundle {
