@@ -1,3 +1,27 @@
+// ADS I Class Project
+// ALU design
+//
+// Chair of Electronic Design Automation, RPTU in Kaiserslautern
+// File created on 23/09/2023 by Tharindu Samarakoon (gug75kex@rptu.de)
+
+/* 
+This is a simple ALU design
+
+Inputs : 
+    - operandA, operandB : DATA_WIDTH.W size UInt type
+    - ALUOp : ALU operation of type ALUOpT() (refer to common.scala)
+Output : 
+    - aluResult : DATA_WIDTH.W size UInt type
+
+This supports following instructions in RISCV Base Instruction Set
+    - ADD
+    - SUB
+    - OR
+    - SLL
+    - SRA
+    - PASS (pass operandB to aluResult)
+ */
+
 package core_tile
 
 import chisel3._
@@ -9,20 +33,9 @@ import ALUOpT._
 import Config._
 
 class ALU extends Module {
-    val io = IO(new Bundle {
-        val ALUOp = Input(ALUOpT())
-        val operandA = Input(UInt(DATA_WIDTH.W))
-        val operandB = Input(UInt(DATA_WIDTH.W))
-        val aluResult = Output(UInt(DATA_WIDTH.W))
-    })
+    // TODO: Add inputs and outputs
 
-    when     (io.ALUOp === isADD)  {io.aluResult := io.operandA + io.operandB}
-    .elsewhen(io.ALUOp === isSUB)  {io.aluResult := io.operandA - io.operandB}
-    .elsewhen(io.ALUOp === isOR)   {io.aluResult := io.operandA | io.operandB}
-    .elsewhen(io.ALUOp === isSLL)  {io.aluResult := io.operandA << io.operandB(4, 0)}
-    .elsewhen(io.ALUOp === isSRA)  {io.aluResult := (io.operandA.asSInt >> io.operandB(4, 0)).asUInt}          // automatic sign extension, if SInt datatype is use
-    .elsewhen(io.ALUOp === isPASSB){io.aluResult := io.operandB} // pass immediate value (OperandB) to result
-    .otherwise                     {io.aluResult := "h_FFFF_FFFF".U} // = 2^32 - 1; self-defined encoding for invalid operation, value is unlikely to be reached in a regular arithmetic operation
+    // TODO: Implement the functionality. The default output should be 0xFFFF_FFFF
 
 }
 
