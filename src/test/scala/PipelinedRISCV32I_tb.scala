@@ -3,7 +3,7 @@
 //
 // Chair of Electronic Design Automation, RPTU in Kaiserslautern
 // File created on 05/21/2024 by Tobias Jauch (@tojauch)
-// File updated on 09/22/2025 by Tharindu Samarakoon.
+// File updated on 09/22/2025 by Tharindu Samarakoon. (gug75kex@rptu.de)
 
 package PipelinedRV32I_Tester
 
