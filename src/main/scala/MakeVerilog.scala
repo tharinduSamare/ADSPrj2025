@@ -2,7 +2,8 @@
 // Pipelined RISC-V Core with Hazard Detetcion and Resolution
 //
 // Chair of Electronic Design Automation, RPTU in Kaiserslautern
-// File created on 09/21/2025 by Tharindu Samarakoon (gug75kex@rptu.de)
+// File created on 05/21/2024 by Andro Mazmishvili (@Andrew8846)
+// File updated on 09/21/2025 by Tharindu Samarakoon (gug75kex@rptu.de)
 
 package makeverilog
 
