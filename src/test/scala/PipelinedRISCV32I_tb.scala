@@ -15,7 +15,6 @@ class PipelinedRISCV32ITest extends AnyFlatSpec with ChiselScalatestTester {
 
 "PipelinedRV32I_Tester" should "work" in {
     test(new PipelinedRV32I("src/test/programs/BinaryFile")).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
-    // test(new PipelinedRV32I("src/test/programs/BinaryFile")).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
 
         dut.clock.setTimeout(0)
 
