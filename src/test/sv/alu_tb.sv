@@ -52,18 +52,18 @@ module ALU_tb();
         io_operandA = 10;
         io_operandB = 10;
         ALUOp = isADD;
-        $cast(io_ALUOp, ALUOp);
+        $cast(io_ALUOp, ALUOp); // dynamic type casting from enum to logic
         @(negedge clock);
-        assert (io_aluResult == 20) else $display("io_aluresult : 0x%0x", io_aluResult);;
+        assert (io_aluResult == 20) else $display("io_aluresult : 0x%0x", io_aluResult);
 
         // @(posedge clock);
         @(posedge clock);
         io_operandA = 20;
         io_operandB = 10;
         ALUOp = isSUB;
-        $cast(io_ALUOp, ALUOp);
+        $cast(io_ALUOp, ALUOp); // dynamic type casting from enum to logic
         @(negedge clock);
-        assert (io_aluResult == 10)else $display("io_aluresult : 0x%0x", io_aluResult);;
+        assert (io_aluResult == 10)else $display("io_aluresult : 0x%0x", io_aluResult);
 
         // [TODO] Add more tests
 
