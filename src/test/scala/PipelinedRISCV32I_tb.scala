@@ -3,7 +3,7 @@
 //
 // Chair of Electronic Design Automation, RPTU in Kaiserslautern
 // File created on 05/21/2024 by Tobias Jauch (@tojauch)
-// Updated on 09/22/2025 by Tharindu Samarakoon (@tharinduSamare)
+// Updated on 09/22/2025 by Tharindu Samarakoon (gug75kex@rptu.de)
 
 package PipelinedRV32I_Tester
 
@@ -15,7 +15,7 @@ import org.scalatest.flatspec.AnyFlatSpec
 class PipelinedRISCV32ITest extends AnyFlatSpec with ChiselScalatestTester {
 
 "PipelinedRV32I_Tester" should "work" in {
-    test(new PipelinedRV32I("/home/tharindu/Documents/RPTU/sem2/research_UVM/ADSPrj2025/src/test/programs/BinaryFile")).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+    test(new PipelinedRV32I("./src/test/programs/BinaryFile")).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
 
         dut.clock.setTimeout(0)
 
