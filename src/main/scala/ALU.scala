@@ -33,9 +33,12 @@ import ALUOpT._
 import Config._
 
 class ALU extends Module {
-    // TODO: Add inputs and outputs
+    val io = IO(new Bundle {
+        // TODO: Add inputs and outputs
+    })
 
     // TODO: Implement the functionality. The default output should be 0xFFFF_FFFF
+    // Hint: Try to utilize ALUOpT ChiselEnum from common.scala with conditional statements.
 
 }
 
