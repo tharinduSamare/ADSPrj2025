@@ -1,3 +1,22 @@
+// ADS I Class Project
+// Simple RISC-V Processor
+// Chair of Electronic Design Automation, RPTU in Kaiserslautern
+// File created on 08/10/2023 by Tharindu Samarakoon (gug75kex@rptu.de)
+
+/* 
+    This is the control unit of the processor
+
+    Inputs: 
+        - instr: instruction
+    Outputs:
+        - wrEn : egister file write back enable
+        - ALUOp : ALU operation (ALUOpT type)
+        - ALUSrcB : ALU srcB Mux control input (aluOpBImmMux type)
+        - memRd : memory read operation (memRdOpT type)
+        - memWr : memory write operation (memWrOpT type)
+        - memtoReg : memory or ALU output select mux control input
+
+ */
 package core_tile
 
 import chisel3._
@@ -10,13 +29,7 @@ import ALUOpT._
 
 class ControlUnit extends  Module {
     val io = IO(new Bundle {
-        val instr = Input(UInt(32.W))
-        val wrEn = Output(UInt(1.W)) // Register file write back enable
-        val ALUOp  = Output(ALUOpT())
-        val ALUSrcB = Output(aluOpBImmMux()) // ALU srcB Mux controller
-        val memRd = Output(memRdOpT())
-        val memWr = Output(memWrOpT())
-        val memtoReg = Output(UInt(1.W))
+        // TODO : Add inputs and outputs
     })
 
     val (opcode, opcode_cast)  = opcodeT.safe(io.instr(6, 0))
