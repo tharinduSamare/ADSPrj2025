@@ -9,7 +9,6 @@ module top_tb();
     localparam real CLK_PERIOD = 1000 / CLK_FREQ; // ns
 
     logic clk;
-    logic io_coreDone; // end of simulation when "unimp" instruction in Instruction decode stage
 
     initial begin
         clk = 0;
@@ -22,6 +21,8 @@ module top_tb();
     imem_if imem_if (clk);
     dmem_if dmem_if (clk, imem_if.rstn);
     top_if top_if (clk);
+    
+    assign top_if.io_ControlUnit_instr = DUT.ControlUnit_inst.io_instr; // access internal signal via interface
 
     PipelinedRV32Icore DUT(
         .clock(clk),
@@ -29,6 +30,7 @@ module top_tb();
         .io_check_res(top_if.io_check_res),
         .io_coreDone(top_if.io_coreDone),
         .io_gpRegVal(top_if.io_gpRegVal),
+        .io_invalidInstr(top_if.io_invalidInstr),
 
         .io_imem_instr(imem_if.instr),
         .io_imem_PC(imem_if.pc),
@@ -43,7 +45,7 @@ module top_tb();
         uvm_config_db #(virtual imem_if)::set(null, "uvm_test_top", "imem_vif", imem_if);
         uvm_config_db #(virtual dmem_if)::set(null, "uvm_test_top", "dmem_vif", dmem_if);
         uvm_config_db #(virtual top_if)::set(null, "uvm_test_top", "top_vif", top_if);
-        run_test("base_test");
+        run_test("base_test"); //This test name will be overwritten by the tcl script's UVM_TESTNAME
     end
 
     // dump waveform

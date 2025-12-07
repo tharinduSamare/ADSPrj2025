@@ -17,7 +17,6 @@ class HazardDetectionUnit extends  Module {
     })
 
     val (opcode, opcode_cast) = opcodeT.safe(io.instr(6,0))
-    assert(opcode_cast, "Opcode must be a valid one, got 0x%x.\n", io.instr(6,0))
 
     val id_rs1 = io.instr(19,15)
     val id_rs2 = io.instr(24,20)

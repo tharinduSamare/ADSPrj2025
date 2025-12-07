@@ -7,6 +7,7 @@
 
 ../src/test/sv/uvm/imem_agent/imem_slv_seq_item.sv
 ../src/test/sv/uvm/imem_agent/imem_slv_sequence.sv
+../src/test/sv/uvm/imem_agent/imem_rand_slv_sequence.sv
 
 ../src/test/sv/uvm/imem_agent/imem_monitor.sv
 ../src/test/sv/uvm/imem_agent/imem_slv_driver.sv
@@ -14,6 +15,7 @@
 
 ../src/test/sv/uvm/dmem_agent/dmem_slv_seq_item.sv
 ../src/test/sv/uvm/dmem_agent/dmem_slv_sequence.sv
+../src/test/sv/uvm/dmem_agent/dmem_rand_slv_sequence.sv
 
 ../src/test/sv/uvm/dmem_agent/dmem_monitor.sv
 ../src/test/sv/uvm/dmem_agent/dmem_slv_driver.sv
@@ -36,6 +38,7 @@
 
 ../src/test/sv/uvm/top/base_test.sv
 ../src/test/sv/uvm/alu_tb/alu_test.sv
+../src/test/sv/uvm/top/torture_test.sv
 
 ../src/test/sv/uvm/top/top_tb.sv
 ../src/test/sv/uvm/alu_tb/alu_tb.sv

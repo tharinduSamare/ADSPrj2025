@@ -29,7 +29,7 @@ class RegFile extends Module {
     val gpRegVal = Output(UInt(32.W))
 })
 
-  val RegFile_inst = Mem(32, UInt(32.W))
+  val RegFile_inst = RegInit(VecInit(Seq.fill(32)(0.U(32.W))))
   RegFile_inst(0) := 0.U // hard-wired zero for x0
 
   when(io.req_3.wr_en){

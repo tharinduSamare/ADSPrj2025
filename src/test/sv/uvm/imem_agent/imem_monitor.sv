@@ -35,7 +35,7 @@ class imem_monitor extends uvm_monitor;
             if(imem_vif.rstn) begin
                 req.pc = imem_vif.pc;
                 req.instr = imem_vif.instr;
-                $cast(req_clone, req.clone()); // pass a copy of data instead passing a reference (which could change in next clk cycle)
+                $cast(req_clone, req.clone()); // pass a copy of data instead passing a reference (which could be changed in next clk cycle)
                 imem_analysis_port.write(req_clone);
             end
         end

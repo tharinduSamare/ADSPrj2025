@@ -25,10 +25,10 @@ class ControlUnit extends  Module {
         val memRd = Output(memRdOpT())
         val memWr = Output(memWrOpT())
         val memtoReg = Output(UInt(1.W))
+        val invalidInstr = Output(UInt(1.W))
     })
 
     val (opcode, opcode_cast)  = opcodeT.safe(io.instr(6, 0))
-    assert(opcode_cast, "Opcode must be a valid one, got 0x%x.", io.instr(6,0))
     val funct3  = io.instr(14, 12)
 
     // R-Type
@@ -103,4 +103,24 @@ class ControlUnit extends  Module {
         }
     }
     .otherwise{io.memWr := memWrOpT.IDLE}
+
+    // assertions
+    // To run torture test, these assertions should be commented out
+    // assert(opcode_cast, "Opcode must be a valid one, got 0x%x.", io.instr(6,0))
+    // assert((opcode =/= opcodeT.B_type) || ((funct3 =/= "b010".U) && (funct3 =/= "b011".U)), "Branch type (funct3) must be valid, got 0b%b.", funct3)
+    // assert((opcode =/= opcodeT.L_type) || ((funct3 =/= "b011".U) && (funct3 =/= "b110".U) && (funct3 =/= "b111".U)), "Load type (funct3) must be valid, got 0b%b", funct3)
+    // assert((opcode =/= opcodeT.S_type) || ((funct3 === "b000".U) || (funct3 === "b001".U) || (funct3 === "b010".U)), "Store type (funct3) must be valid, got 0b%b", funct3)
+    // assert((io.ALUOp =/= ALUOpT.isSLL) || (funct7 === "b0000000".U), "funct7 of SLL/SLLI operations must be 0, got 0b%b", funct7)
+    // assert((io.ALUOp =/= ALUOpT.isSRA) || (funct7 === "b0100000".U), "funct7 of SRAI operation must be 0b0100000, got 0b%b", funct7)
+    // assert((opcode =/= opcodeT.R_type) || ((funct7 === "b0000000".U) || (funct7 === "b0100000".U) || (funct7 === "b0000001".U)), "Invalid funct7: 0b%b for R_type instruction", funct7)
+
+    io.invalidInstr := !(opcode_cast &&
+                        ((opcode =/= opcodeT.B_type) || ((funct3 =/= "b010".U) && (funct3 =/= "b011".U))) &&
+                        ((opcode =/= opcodeT.L_type) || ((funct3 =/= "b011".U) && (funct3 =/= "b110".U) && (funct3 =/= "b111".U))) &&
+                        ((opcode =/= opcodeT.S_type) || ((funct3 === "b000".U) || (funct3 === "b001".U) || (funct3 === "b010".U))) &&
+                        ((io.ALUOp =/= ALUOpT.isSLL) || (funct7 === "b0000000".U)) &&
+                        ((io.ALUOp =/= ALUOpT.isSRA) || (funct7 === "b0100000".U)) &&
+                        ((opcode =/= opcodeT.R_type) || ((funct7 === "b0000000".U) || (funct7 === "b0100000".U) || (funct7 === "b0000001".U))))
+
+    
 }
