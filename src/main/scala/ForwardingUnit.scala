@@ -26,7 +26,6 @@ class ForwardingUnit extends Module {
     })
 
     val (opcode, opcode_cast)  = opcodeT.safe(io.instr(6, 0))
-    assert(opcode_cast, "Opcode must be a valid one, got 0x%x.", io.instr(6,0))
 
     /*
         Hazard detetction logic:

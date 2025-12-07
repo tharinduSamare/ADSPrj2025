@@ -12,7 +12,6 @@ class ImmediateGen extends Module {
     })
 
     val (opcode, opcode_cast) = opcodeT.safe(io.instr(6,0))
-    assert(opcode_cast, "Opcode must be a valid one, got 0x%x.", io.instr(6,0))
 
     val I_imme = Cat(Fill(20, io.instr(31)), io.instr(31,20))
     val S_imme = Cat(Fill(20, io.instr(31)), io.instr(31,25), io.instr(11,7))

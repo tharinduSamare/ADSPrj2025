@@ -18,6 +18,7 @@ class PipelinedRV32I (BinaryFile: String) extends Module {
     val result = Output(UInt(32.W)) 
     val coreDone = Output(UInt(1.W)) // unimp instruction has occured 
     val gpRegVal = Output(UInt(32.W)) // gp (x3) reg contains the riscv-tests pass fail status
+    val invalidInstr = Output(UInt(1.W))
   })
   
   val core   = Module(new PipelinedRV32Icore)
@@ -27,6 +28,7 @@ class PipelinedRV32I (BinaryFile: String) extends Module {
 
   io.result   := core.io.check_res
   io.coreDone := core.io.coreDone
+  io.invalidInstr := core.io.invalidInstr
   io.gpRegVal := core.io.gpRegVal
   core.io.imem.instr := IMem(core.io.imem.PC>>2.U)
 

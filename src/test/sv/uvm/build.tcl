@@ -9,3 +9,8 @@ exec xsim top \
     -testplusarg UVM_VERBOSITY=UVM_LOW \
     -runall \
     -wdb dump.wdb
+# exec xsim top \
+#     -testplusarg UVM_TESTNAME=torture_test \
+#     -testplusarg UVM_VERBOSITY=UVM_LOW \
+#     -runall \
+#     -wdb dump2.wdb

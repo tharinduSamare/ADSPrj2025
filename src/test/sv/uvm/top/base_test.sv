@@ -20,8 +20,8 @@ class base_test extends uvm_test;
         uvm_config_db#(virtual imem_if)::set(this, "core_env0.imem_agnt.*", "imem_vif", imem_vif);
         if(!uvm_config_db#(virtual dmem_if)::get(this, "", "dmem_vif", dmem_vif)) `uvm_fatal(get_type_name(), "Did not get dmem_vif")
         uvm_config_db#(virtual dmem_if)::set(this, "core_env0.dmem_agnt.*", "dmem_vif", dmem_vif);
-
         if(!uvm_config_db#(virtual top_if)::get(this, "", "top_vif", top_vif)) `uvm_fatal(get_type_name(), "Did not get top_vif")
+        uvm_config_db#(virtual top_if)::set(this, "core_env0.scrb", "top_vif", top_vif);
 
     endfunction
 
